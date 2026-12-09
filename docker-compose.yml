@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: storyverse_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: storyverse
+      POSTGRES_PASSWORD: storyverse_secret
+      POSTGRES_DB: storyverse
+    ports:
+      - "5432:5432"
+    volumes:
+      - storyverse_pgdata:/var/lib/postgresql/data
+
+volumes:
+  storyverse_pgdata:
