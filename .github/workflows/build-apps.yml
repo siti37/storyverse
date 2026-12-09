@@ -20,7 +20,8 @@ jobs:
       - name: Build web bundle & encrypted DB
         run: npm --prefix client install && npm --prefix client run build
       - name: Sync Capacitor Android
-        run: npm --prefix mobile install && npm --prefix mobile run sync:web && npx --prefix mobile cap sync android
+        working-directory: mobile
+        run: npm install && npm run sync:web && npx cap sync android
       - name: Build Android Debug APK
         working-directory: mobile/android
         run: chmod +x gradlew && ./gradlew assembleDebug
