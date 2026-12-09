@@ -14,5 +14,6 @@ mobile/android/local.properties
 mobile/android/app/build/
 mobile/android/.gradle/
 mobile/ios/App/build/
+mobile/ios/App/CapApp-SPM/symlinks/
 desktop/web/
 desktop/release/

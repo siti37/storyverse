@@ -18,6 +18,7 @@
   "build": {
     "appId": "app.storyverse.desktop",
     "productName": "StoryVerse",
+    "npmRebuild": false,
     "directories": {
       "output": "release"
     },

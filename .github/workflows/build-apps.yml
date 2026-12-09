@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
       - uses: actions/setup-java@v4
         with:
           distribution: "temurin"
@@ -50,11 +50,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Build web bundle & encrypted DB
         run: npm --prefix client install && npm --prefix client run build
       - name: Install Desktop dependencies and package app
-        run: npm --prefix desktop install && npm --prefix desktop run ${{ matrix.script }}
+        working-directory: desktop
+        run: npm install && npm run ${{ matrix.script }}
       - name: Upload Desktop installer artifact
         uses: actions/upload-artifact@v4
         with:
