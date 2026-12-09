@@ -16,7 +16,8 @@ export function isStaticEncryptedMode() {
   if (getCustomApiUrl()) return false;
   const host = window.location.hostname;
   if (host.endsWith('github.io')) return true;
-  if (window.location.protocol === 'file:') return true;
+  if (window.location.protocol === 'file:' || window.location.protocol === 'capacitor:') return true;
+  if (window.Capacitor || window.storyverseDesktop?.isDesktop) return true;
   return localStorage.getItem('storyverse_force_vault') === '1';
 }
 

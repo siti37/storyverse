@@ -9,3 +9,10 @@ server/data/*.db-shm
 *.sql.dump
 .DS_Store
 client/dist/
+mobile/www/
+mobile/android/local.properties
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/ios/App/build/
+desktop/web/
+desktop/release/

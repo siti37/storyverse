@@ -1,38 +1,45 @@
-# StoryVerse — Инновационная платформа для книг, интерактивных вселенных, ИИ и анимации
+# StoryVerse — Приложение для iOS, Android, Desktop (macOS/Windows) и Web (PWA)
 
-🌐 **Публичная версия на GitHub Pages:** https://siti37.github.io/storyverse/
+🌐 **Открыть веб-приложение / установить PWA:** https://siti37.github.io/storyverse/
 
-## Архитектура безопасности и базы данных
+## Все форматы приложения в этом репозитории
 
-1. **Серверная часть — PostgreSQL + шифрование AES-256-GCM (`server/`)**
-   - Полная реляционная схема PostgreSQL (`server/src/db/postgres.js`), включая таблицы личного кабинета `users`, `user_sessions`, `user_audit_logs`, `orders`, `bookmarks`, `reading_progress`, `story_branches`, `world_bible_entries`.
-   - Персональные данные (`email_enc`, `bio_enc`, `shipping_address_enc`, `note_enc`) шифруются перед записью в PostgreSQL алгоритмом **AES-256-GCM** (`server/src/services/cryptoService.js`) с ключом из переменной окружения `DB_ENCRYPTION_KEY`.
-   - Пароли хранятся в виде salted `scrypt`-хешей, токены сессий — в виде `HMAC-SHA256`.
+### 1. Устанавливаемое приложение (PWA) для iPhone, Android и ПК — работает прямо сейчас
+- Откройте https://siti37.github.io/storyverse/ в Safari (iPhone) → **Поделиться → На экран «Домой»**, либо в Chrome/Edge (Android / ПК) → кнопка **«Приложение»** в шапке.
+- Имеет иконки (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`), `manifest.webmanifest`, оффлайн Service Worker (`sw.js`) и зашифрованную базу данных **AES-256-GCM** (`storyverse-db.enc`).
 
-2. **Публичный режим GitHub Pages — Зашифрованная БД (`storyverse-db.enc`)**
-   - При сборке (`client/scripts/build.mjs`) начальный снапшот базы данных шифруется алгоритмом **AES-256-GCM + PBKDF2-HMAC-SHA256 (100 000 итераций)** в файл `assets/storyverse-db.enc`.
-   - В браузере расшифровка и сохранение всех изменений Личного кабинета выполняются через Web Crypto API в зашифрованное хранилище `localStorage` (`storyverse_enc_vault_v1`).
-   - В разделе **Кабинет → Безопасность и БД PostgreSQL** можно подключить URL своего развёрнутого сервера Node.js + PostgreSQL (Render, Railway, VPS) или скачать зашифрованный `.enc`-бэкап личного кабинета.
+### 2. Нативное мобильное приложение iOS и Android (`mobile/` — Capacitor 7)
+- **iOS (Xcode, Swift Package Manager):**
+  ```bash
+  npm run mobile:ios
+  ```
+  Откроется нативный проект `mobile/ios/App/App.xcodeproj` в Xcode — можно сразу запускать на iPhone или симуляторе.
+- **Android (Gradle / APK):**
+  ```bash
+  npm run mobile:android
+  ```
+  Также готовый **Android Debug APK (`StoryVerse-Android-APK`)** автоматически собирается в разделе **Actions** этого репозитория GitHub!
 
----
+### 3. Десктопное приложение macOS / Windows / Linux (`desktop/` — Electron)
+- Локальный запуск окна приложения:
+  ```bash
+  npm --prefix desktop install
+  npm run desktop:start
+  ```
+- Сборка установщиков (`.dmg` для macOS, `.exe` для Windows):
+  ```bash
+  npm run desktop:build:mac
+  npm run desktop:build:win
+  ```
+  Готовые установщики `StoryVerse-Desktop-macOS` (`.dmg`) и `StoryVerse-Desktop-Windows` (`.exe`) также автоматически собираются в **GitHub Actions** (`Build Native Apps`).
 
-## Локальный запуск с PostgreSQL
+### 4. Серверная часть — PostgreSQL + шифрование AES-256-GCM (`server/`)
+- Личный кабинет, профили, сессии, журнал безопасности и персональные данные (`email_enc`, `bio_enc`, `shipping_address_enc`, `note_enc`) шифруются алгоритмом **AES-256-GCM** перед записью в PostgreSQL.
+- Подключить свой развёрнутый сервер PostgreSQL можно прямо внутри приложения: **Кабинет → Безопасность и БД PostgreSQL**.
 
 ```bash
-# 1. Поднять PostgreSQL 16 в Docker (или указать свой DATABASE_URL в server/.env)
 docker compose up -d
-
-# 2. Настроить переменные окружения
 cp server/.env.example server/.env
-
-# 3. Установить зависимости, собрать фронтенд и запустить сервер
-npm run install:all
-npm run build
-npm start
+npm --prefix server install
+npm run build && npm start
 ```
-Сервер поднимется на `http://localhost:4000`, автоматически создаст все таблицы в PostgreSQL и заполнит зашифрованный демо-каталог.
-
-### Демо-аккаунты (пароль: `demo123`)
-- `alex_reader` — читатель и фанат-творец (пройдена книга «Хранительница Забытых Меридианов» — фанатские развилки открыты).
-- `elena_author` — писатель (Студия автора, одобрение фанатских веток в канон).
-- `maxim_scifi` — писатель киберпанка и ЛитРПГ.

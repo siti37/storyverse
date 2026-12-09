@@ -1,13 +1,19 @@
 {
   "name": "storyverse-platform",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "StoryVerse — Инновационная платформа для книг, писателей, интерактивных историй и анимации",
+  "description": "StoryVerse — Книги, Интерактивные Вселенные, ИИ-соавтор и приложения для Web, PWA, iOS, Android и Desktop",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:all": "npm --prefix server install && npm --prefix client install && npm --prefix mobile install && npm --prefix desktop install",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
-    "start": "npm --prefix server start"
+    "start": "npm --prefix server start",
+    "mobile:sync": "npm run build && npm --prefix mobile run sync",
+    "mobile:ios": "npm run build && npm --prefix mobile run open:ios",
+    "mobile:android": "npm run build && npm --prefix mobile run open:android",
+    "desktop:start": "npm run build && npm --prefix desktop start",
+    "desktop:build:mac": "npm run build && npm --prefix desktop run dist:mac",
+    "desktop:build:win": "npm run build && npm --prefix desktop run dist:win"
   }
 }

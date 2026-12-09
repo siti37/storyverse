@@ -1,0 +1,16 @@
+{
+  "appId": "app.storyverse.mobile",
+  "appName": "StoryVerse",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#0b0d17"
+  },
+  "android": {
+    "backgroundColor": "#0b0d17"
+  }
+}

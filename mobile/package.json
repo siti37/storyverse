@@ -1,0 +1,20 @@
+{
+  "name": "storyverse-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StoryVerse Native iOS & Android Mobile App (Capacitor)",
+  "scripts": {
+    "sync:web": "node scripts/sync-web.mjs",
+    "sync": "npm run sync:web && npx cap sync",
+    "open:ios": "npm run sync && npx cap open ios",
+    "open:android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

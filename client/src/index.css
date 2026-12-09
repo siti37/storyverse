@@ -84,6 +84,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
   background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
@@ -690,8 +691,11 @@ a {
     z-index: 50;
     background: var(--bg-elevated);
     border-top: 1px solid var(--border);
-    padding: 6px 4px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
     justify-content: space-around;
+  }
+  .hide-xs {
+    display: none;
   }
   .mobile-nav button {
     display: flex;

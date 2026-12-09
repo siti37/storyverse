@@ -7,18 +7,26 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(__dirname, '..');
 const distDir = path.join(clientRoot, 'dist');
 const assetsDir = path.join(distDir, 'assets');
+const publicDir = path.join(clientRoot, 'public');
 
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(assetsDir, { recursive: true });
 
-// 1. Copy AES-256-GCM encrypted database file into production assets
+// 1. Copy PWA manifest, Service Worker, and PNG/SVG icons
+if (fs.existsSync(publicDir)) {
+  for (const file of fs.readdirSync(publicDir)) {
+    fs.copyFileSync(path.join(publicDir, file), path.join(distDir, file));
+  }
+}
+
+// 2. Copy AES-256-GCM encrypted database file into production assets
 const encDbSrc = path.join(clientRoot, 'data/storyverse-db.enc');
 if (!fs.existsSync(encDbSrc)) {
   throw new Error('Encrypted database file client/data/storyverse-db.enc is missing!');
 }
 fs.copyFileSync(encDbSrc, path.join(assetsDir, 'storyverse-db.enc'));
 
-// 2. Bundle React client with esbuild (relative paths for GitHub Pages subpath compatibility)
+// 3. Bundle React client with esbuild
 await esbuild.build({
   entryPoints: [path.join(clientRoot, 'src/main.jsx')],
   bundle: true,
@@ -43,4 +51,4 @@ const builtHtml = rawHtml
 fs.writeFileSync(path.join(distDir, 'index.html'), builtHtml, 'utf8');
 fs.writeFileSync(path.join(distDir, '404.html'), builtHtml, 'utf8');
 
-console.log('[StoryVerse] Built client/dist with AES-256-GCM encrypted DB (assets/storyverse-db.enc)');
+console.log('[StoryVerse] Built client/dist (PWA + Service Worker + AES-256-GCM DB)');
